@@ -1,0 +1,175 @@
+/* Amanda Lash - identidade visual: rosa claro/suave, branco e cinza, leve e delicado */
+
+:root {
+    --al-rosa-claro: #F8D7E3;
+    --al-rosa-suave: #FCE4EC;
+    --al-rosa-medio: #F4A9C0;
+    --al-rosa-escuro: #E88AA8;
+    --al-cinza-claro: #F6F6F7;
+    --al-cinza-texto: #4A4A4A;
+    --al-cinza-borda: #E8E1E4;
+}
+
+body {
+    background-color: var(--al-cinza-claro);
+    color: var(--al-cinza-texto);
+}
+
+/* ---------- Navbar ---------- */
+.navbar-amanda {
+    background: linear-gradient(135deg, var(--al-rosa-suave), var(--al-rosa-claro));
+    border-bottom: 1px solid var(--al-rosa-medio);
+}
+
+.navbar-amanda .navbar-brand {
+    font-weight: 700;
+    letter-spacing: .03em;
+    color: var(--al-cinza-texto) !important;
+}
+
+.navbar-amanda .nav-link {
+    color: var(--al-cinza-texto) !important;
+    font-weight: 500;
+}
+
+.navbar-amanda .nav-link.active {
+    color: var(--al-rosa-escuro) !important;
+    font-weight: 700;
+}
+
+/* ---------- Botoes e cores de marca ---------- */
+.btn-primary,
+.badge.bg-primary {
+    background-color: var(--al-rosa-medio) !important;
+    border-color: var(--al-rosa-medio) !important;
+    color: #3a2530 !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+    background-color: var(--al-rosa-escuro) !important;
+    border-color: var(--al-rosa-escuro) !important;
+    color: #ffffff !important;
+}
+
+.btn-outline-primary {
+    color: var(--al-rosa-escuro) !important;
+    border-color: var(--al-rosa-medio) !important;
+}
+
+.btn-outline-primary:hover {
+    background-color: var(--al-rosa-medio) !important;
+    border-color: var(--al-rosa-medio) !important;
+    color: #3a2530 !important;
+}
+
+.text-primary {
+    color: var(--al-rosa-escuro) !important;
+}
+
+/* ---------- Cards ---------- */
+.card {
+    border: 1px solid var(--al-cinza-borda);
+    border-radius: .75rem;
+}
+
+.card-header-rosa {
+    background-color: var(--al-rosa-suave);
+    border-bottom: 1px solid var(--al-rosa-medio);
+    font-weight: 600;
+}
+
+.card-dashboard {
+    border-radius: 1rem;
+}
+
+.card-dashboard .valor {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--al-rosa-escuro);
+}
+
+/* ---------- Agenda ---------- */
+.dia-card {
+    border-radius: .75rem;
+}
+
+.dia-card.dia-hoje {
+    border: 2px solid var(--al-rosa-medio);
+}
+
+.agendamento-item {
+    border-left: 4px solid var(--al-rosa-medio);
+    border-radius: .5rem;
+    background-color: #fff;
+}
+
+.agendamento-item.status-concluido {
+    border-left-color: #198754;
+}
+
+.agendamento-item.status-cancelado,
+.agendamento-item.status-faltou {
+    opacity: .7;
+}
+
+/* ---------- Login ---------- */
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(160deg, var(--al-rosa-suave), var(--al-cinza-claro) 60%);
+}
+
+.login-card {
+    max-width: 380px;
+    width: 100%;
+    border-radius: 1rem;
+}
+
+.login-logo {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--al-rosa-escuro);
+}
+
+/* ---------- Utilidades ---------- */
+.text-muted-al {
+    color: #8a7a80;
+}
+
+@media (max-width: 576px) {
+    .card-dashboard .valor {
+        font-size: 1.3rem;
+    }
+}
+
+/* ---------- Select com busca (Choices.js) no tema rosa ---------- */
+.choices[data-type*="select-one"] .choices__inner {
+    border: 1px solid #ced4da;
+    border-radius: .375rem;
+    padding: .375rem .75rem;
+    min-height: calc(1.5em + .75rem + 2px);
+}
+
+.choices.is-focused .choices__inner,
+.choices.is-open .choices__inner {
+    border-color: var(--al-rosa-medio);
+    box-shadow: 0 0 0 .25rem rgba(244, 169, 192, .25);
+}
+
+.choices__list--dropdown .choices__item--selectable.is-highlighted,
+.choices__list[aria-expanded] .choices__item--selectable.is-highlighted {
+    background-color: var(--al-rosa-suave);
+    color: #3a2530;
+}
+
+.choices__list--dropdown,
+.choices__list[aria-expanded] {
+    border-color: var(--al-rosa-medio);
+}
+
+.choices__input {
+    background-color: #fff;
+}

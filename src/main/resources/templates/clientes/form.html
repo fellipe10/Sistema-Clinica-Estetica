@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title th:text="${cliente.id != null ? 'Editar cliente' : 'Nova cliente'} + ' - Amanda Lash'">Cliente - Amanda Lash</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link th:href="@{/css/style.css}" rel="stylesheet"/>
+</head>
+<body>
+<div th:replace="~{fragments/nav :: nav('clientes')}"></div>
+
+<div class="container pb-5" style="max-width:640px;">
+    <h1 class="h4 mb-4" th:text="${cliente.id != null ? 'Editar cliente' : 'Nova cliente'}">Cliente</h1>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form th:action="${cliente.id != null} ? @{'/clientes/' + ${cliente.id} + '/editar'} : @{/clientes/novo}"
+                  th:object="${cliente}" method="post">
+                <input type="hidden" th:if="${_csrf}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="mb-3">
+                    <label class="form-label">Nome *</label>
+                    <input type="text" class="form-control" th:field="*{nome}"
+                           th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid' : ''" autofocus/>
+                    <div class="invalid-feedback" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Telefone</label>
+                    <input type="text" class="form-control" th:field="*{telefone}" placeholder="(00) 00000-0000"/>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Observacoes (alergias, preferencias...)</label>
+                    <textarea class="form-control" rows="3" th:field="*{observacoes}"></textarea>
+                </div>
+
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                    <a th:href="@{/clientes}" class="btn btn-outline-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

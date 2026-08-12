@@ -1,0 +1,25 @@
+# Maven
+target/
+
+# IDE - IntelliJ
+.idea/
+*.iml
+out/
+
+# IDE - outros
+.classpath
+.project
+.settings/
+.vscode/
+
+# Banco de dados local (nao versionar o banco real da clinica)
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
